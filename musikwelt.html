@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lieder aus dem Leben in der Itschana-MusikWelt.">
+  <title>Itschana-MusikWelt · Lieder aus dem Leben</title>
+  <link rel="icon" href="icon-512.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fffaf0; color: #312417; font: 1rem/1.6 system-ui, sans-serif; }
+    nav, main { width: min(950px, calc(100% - 32px)); margin-inline: auto; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-block: 16px; }
+    a { color: #674b2e; text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #80581d; outline-offset: 4px; }
+    main { padding-block: 16px 48px; }
+    h1, h2 { line-height: 1.15; }
+    h1 { margin: 0; font: 700 clamp(1.75rem, 5vw, 3rem)/1.15 Georgia, serif; }
+    header p { margin: 8px 0 24px; font-size: 1.2rem; }
+    article { max-width: 680px; padding: clamp(14px, 3vw, 24px); background: #fff; border: 1px solid #ddc99d; border-radius: 16px; }
+    h2 { margin: 0 0 16px; font-size: clamp(1.25rem, 4vw, 1.6rem); }
+    video { display: block; width: 100%; aspect-ratio: 1; background: #312417; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Navigation">
+    <a href="index.html">Start</a>
+    <a href="index.html#wegweiser">Wegweiser</a>
+    <a href="medienwelt.html">MedienWelt</a>
+    <a href="musikwelt.html" aria-current="page">MusikWelt</a>
+  </nav>
+
+  <main>
+    <header>
+      <h1>Itschana-MusikWelt</h1>
+      <p>Lieder aus dem Leben</p>
+    </header>
+
+    <article aria-labelledby="lied">
+      <h2 id="lied">Mein Leben leb ich selber</h2>
+      <video controls playsinline preload="none" poster="/api/musikwelt-medien?datei=portraet" aria-labelledby="lied">
+        <source src="/api/musikwelt-medien?datei=video" type="video/mp4">
+        <a href="/api/musikwelt-medien?datei=video">Musikvideo öffnen</a>
+      </video>
+    </article>
+  </main>
+</body>
+</html>
