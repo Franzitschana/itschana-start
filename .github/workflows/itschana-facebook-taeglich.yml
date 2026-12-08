@@ -76,9 +76,9 @@ jobs:
                 figureText: figure.flhText,
                 date: iso,
                 resonance: [
-                  'Show exactly four people, one family together, fully visible and central to the composition. No other people, silhouettes or reflections.',
-                  'Make this specific day energy unmistakable. Show one clear shared action or gesture by the family that embodies the figure and tone above.',
-                  'Reinforce that same energy with a visible natural motif, expressive light, landscape and movement. Keep the scene legible at thumbnail size.'
+                  'Keep one family of exactly four clearly recognizable people at the center. Show them doing something together in a lively, candid scene. Use gestures, expressions and movement to make the given figure and tone felt.',
+                  'Choose a setting that fits this particular day energy. Draw from farms and animals, workplaces and businesses, airports and planes, busy streets and skyscrapers, rainforests and wildlife, or deserts and open landscapes. Use only the elements that belong in that scene.',
+                  'Give the surroundings their own movement: animals running, machinery at work, a plane lifting off, city traffic, wind in foliage or sand in the air. Choose details that reinforce the family action and this day energy. Make light and color expressive and keep the main action easy to see.'
                 ]
               })
             });
