@@ -1,0 +1,29 @@
+name: Itschana – einmaliger Facebook-Testbeitrag
+on:
+  push:
+    branches: [itschana-postgenerator]
+    paths: [.github/workflows/itschana-meta-testbeitrag.yml]
+permissions:
+  contents: read
+jobs:
+  testbeitrag:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Publish one approved Itschana test post'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Quellcode auschecken
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Einen Testbeitrag senden
+        env:
+          META_SYSTEM_USER_ACCESS_TOKEN: ${{ secrets.META_SYSTEM_USER_ACCESS_TOKEN }}
+          META_PAGE_ID: '1729111287110987'
+          META_GRAPH_VERSION: 'v27.0'
+        run: |
+          cat > "${RUNNER_TEMP}/itschana-testbeitrag.txt" <<'BEITRAG'
+          Itschana · Testbeitrag
+
+          Wir prüfen heute die technische Verbindung zwischen Itschana und dieser Facebook-Seite. Danke fürs Mitlesen!
+          BEITRAG
+          node scripts/postgenerator.cjs veroeffentlichen "${RUNNER_TEMP}/itschana-testbeitrag.txt"
