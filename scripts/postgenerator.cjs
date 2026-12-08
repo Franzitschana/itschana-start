@@ -1,0 +1,104 @@
+"use strict";
+
+const { readFile } = require("node:fs/promises");
+const { ItschanaCalendar } = require("../itschana-calendar.js");
+const data = require("../data/itschana-flh.json");
+
+function currentItschanaDate(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Vienna",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const fields = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+  const { year, month, day, hour, minute } = fields;
+  return ItschanaCalendar.today(new Date(year, month - 1, day, hour, minute));
+}
+
+function draft(date) {
+  const number = ItschanaCalendar.kinForDate(date);
+  const kin = data.kins.find((entry) => entry.number === number);
+  const tone = data.tones.find((entry) => entry.number === kin.toneNumber);
+  const wave = data.figures.find((entry) => entry.number === kin.waveFigureNumber);
+  const dateLabel = new Intl.DateTimeFormat("de-AT", { dateStyle: "long" }).format(date);
+  const iso = ItschanaCalendar.isoFromDate(date);
+  return [
+    `Itschana-Tagesenergie · ${dateLabel}`,
+    `KIN ${number} · ${kin.name}`,
+    `Ton ${tone.number} · ${tone.name}`,
+    `Welle · ${wave.name}`,
+    "",
+    `Mehr zum Tagesraum: https://itschana-start.vercel.app/tageszeitraum.html?date=${iso}`,
+  ].join("\n");
+}
+
+async function graphRequest(url, token, body) {
+  const response = await fetch(url, {
+    method: body ? "POST" : "GET",
+    headers: { Authorization: `Bearer ${token}` },
+    body,
+    redirect: "error",
+    signal: AbortSignal.timeout(15000),
+  });
+  const result = await response.json();
+  if (!response.ok || result.error) {
+    const code = result.error?.code;
+    throw new Error(`Meta hat die Anfrage abgelehnt (HTTP ${response.status}${Number.isInteger(code) ? `, Code ${code}` : ""}).`);
+  }
+  return result;
+}
+
+async function main([action = "vorschau", input, ...extra]) {
+  if (extra.length) throw new Error("Zu viele Argumente.");
+  if (action === "vorschau") {
+    const date = input ? ItschanaCalendar.dateFromIso(input) : currentItschanaDate();
+    if (!date) throw new Error("Bitte ein gültiges Datum im Format JJJJ-MM-TT angeben.");
+    console.log(draft(date));
+    return;
+  }
+  if (!(action === "pruefen" && !input) && !(action === "veroeffentlichen" && input)) {
+    throw new Error("Aufrufe: vorschau [JJJJ-MM-TT], pruefen, veroeffentlichen <Textdatei>.");
+  }
+
+  const { META_PAGE_ACCESS_TOKEN: token, META_PAGE_ID: pageId, META_GRAPH_VERSION: version } = process.env;
+  if (!token?.trim() || !/^\d+$/.test(pageId || "") || !/^v\d+\.\d+$/.test(version || "")) {
+    throw new Error("Bitte META_PAGE_ACCESS_TOKEN, META_PAGE_ID und META_GRAPH_VERSION konfigurieren.");
+  }
+
+  const baseUrl = `https://graph.facebook.com/${version}`;
+  const page = await graphRequest(`${baseUrl}/me?fields=id,name`, token);
+  if (page.id !== pageId || page.name !== "Sonnenkalender") {
+    throw new Error("Der Token gehört nicht zur angegebenen Seite „Sonnenkalender“.");
+  }
+  if (action === "pruefen") {
+    console.log(`Seitenzugriff geprüft: ${page.name} (${page.id}).`);
+    return;
+  }
+
+  const message = (await readFile(input, "utf8")).trim();
+  if (!message) throw new Error("Die Textdatei enthält keinen Beitrag.");
+  let post;
+  try {
+    post = await graphRequest(`${baseUrl}/${pageId}/feed`, token, new URLSearchParams({ message }));
+  } catch (error) {
+    if (error.message.startsWith("Meta hat die Anfrage abgelehnt")) throw error;
+    throw new Error("Veröffentlichung unklar. Vor einem erneuten Versuch die Facebook-Seite prüfen.");
+  }
+  if (!/^\d+_\d+$/.test(post.id || "")) {
+    throw new Error("Meta hat keine erwartete Beitrags-ID geliefert. Vor einem erneuten Versuch die Facebook-Seite prüfen.");
+  }
+  console.log(`Veröffentlicht: https://www.facebook.com/${post.id.split("_")[1]}`);
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2)).catch((error) => {
+    console.error(error instanceof TypeError ? "Die Verbindung zu Meta ist fehlgeschlagen." : error.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { currentItschanaDate, draft, main };

@@ -40,4 +40,4 @@
   }
 
   global.ItschanaCalendar = Object.freeze({ dateFromIso, isoFromDate, today, kinForDate });
-})(window);
+})(typeof module === "object" ? module.exports : window);
