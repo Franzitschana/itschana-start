@@ -1,0 +1,21 @@
+name: Itschana – Meta-Seitenzugang prüfen
+on:
+  push:
+    branches: [itschana-postgenerator]
+permissions:
+  contents: read
+jobs:
+  seitenzugang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Quellcode auschecken
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Sonnenkalender lesend prüfen
+        env:
+          META_SYSTEM_USER_ACCESS_TOKEN: ${{ secrets.META_SYSTEM_USER_ACCESS_TOKEN }}
+          META_PAGE_ID: '1729111287110987'
+          META_GRAPH_VERSION: 'v27.0'
+        run: node scripts/postgenerator.cjs pruefen
