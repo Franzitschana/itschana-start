@@ -74,8 +74,8 @@ async function getPageToken(baseUrl, pageId, systemToken) {
   throw new Error("Der Systemnutzer hat keinen Zugriff auf die angegebene Seite „Sonnenkalender“.");
 }
 
-async function main([action = "vorschau", input, ...extra]) {
-  if (extra.length) throw new Error("Zu viele Argumente.");
+async function main([action = "vorschau", input, photo, ...extra]) {
+  if (extra.length || (photo && action !== "veroeffentlichen")) throw new Error("Zu viele Argumente.");
   if (action === "vorschau") {
     const date = input ? ItschanaCalendar.dateFromIso(input) : currentItschanaDate();
     if (!date) throw new Error("Bitte ein gültiges Datum im Format JJJJ-MM-TT angeben.");
@@ -83,7 +83,7 @@ async function main([action = "vorschau", input, ...extra]) {
     return;
   }
   if (!(action === "pruefen" && !input) && !(action === "veroeffentlichen" && input)) {
-    throw new Error("Aufrufe: vorschau [JJJJ-MM-TT], pruefen, veroeffentlichen <Textdatei>.");
+    throw new Error("Aufrufe: vorschau [JJJJ-MM-TT], pruefen, veroeffentlichen <Textdatei> [JPEG-Datei].");
   }
 
   const {
@@ -109,17 +109,25 @@ async function main([action = "vorschau", input, ...extra]) {
 
   const message = (await readFile(input, "utf8")).trim();
   if (!message) throw new Error("Die Textdatei enthält keinen Beitrag.");
+  const body = photo ? new FormData() : new URLSearchParams({ message });
+  if (photo) {
+    body.set("caption", message);
+    body.set("published", "true");
+    body.set("source", new Blob([await readFile(photo)], { type: "image/jpeg" }), "tagesbild.jpg");
+  }
   let post;
   try {
-    post = await graphRequest(`${baseUrl}/${pageId}/feed`, token, new URLSearchParams({ message }));
+    post = await graphRequest(`${baseUrl}/${pageId}/${photo ? "photos" : "feed"}`, token, body);
   } catch (error) {
     if (error.message.startsWith("Meta hat die Anfrage abgelehnt")) throw error;
     throw new Error("Veröffentlichung unklar. Vor einem erneuten Versuch die Facebook-Seite prüfen.");
   }
-  if (!/^\d+_\d+$/.test(post.id || "")) {
+  const postId = post.post_id || post.id;
+  if (!/^\d+_\d+$/.test(postId || "") && !(photo && /^\d+$/.test(postId || ""))) {
     throw new Error("Meta hat keine erwartete Beitrags-ID geliefert. Vor einem erneuten Versuch die Facebook-Seite prüfen.");
   }
-  console.log(`Veröffentlicht: https://www.facebook.com/${post.id.split("_")[1]}`);
+  const link = postId.includes("_") ? postId.split("_")[1] : `photo/?fbid=${postId}`;
+  console.log(`Veröffentlicht: https://www.facebook.com/${link}`);
 }
 
 if (require.main === module) {

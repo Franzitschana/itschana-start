@@ -1,0 +1,22 @@
+name: Itschana – Tagesbild am 8. Dezember
+on:
+  push:
+    branches: [itschana-postgenerator]
+    paths: [.github/workflows/itschana-tagesbild-2026-12-08.yml]
+permissions:
+  contents: read
+jobs:
+  beitrag:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Publish approved Itschana day photo for December 8'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Freigegebenes Tagesbild veröffentlichen
+        env:
+          META_SYSTEM_USER_ACCESS_TOKEN: ${{ secrets.META_SYSTEM_USER_ACCESS_TOKEN }}
+          META_PAGE_ID: '1729111287110987'
+          META_GRAPH_VERSION: 'v27.0'
+        run: node scripts/postgenerator.cjs veroeffentlichen scripts/beitrag-2026-12-08.txt scripts/tagesbild-2026-12-08.jpg
