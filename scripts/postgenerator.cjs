@@ -52,6 +52,28 @@ async function graphRequest(url, token, body) {
   return result;
 }
 
+async function getPageToken(baseUrl, pageId, systemToken) {
+  const params = new URLSearchParams({ fields: "id,name,access_token" });
+  const seenCursors = new Set();
+  while (true) {
+    const result = await graphRequest(`${baseUrl}/me/accounts?${params}`, systemToken);
+    const page = result.data?.find((entry) => entry.id === pageId && entry.name === "Sonnenkalender");
+    if (page) {
+      if (typeof page.access_token !== "string" || !page.access_token.trim()) {
+        throw new Error("Meta hat für „Sonnenkalender“ keinen Seiten-Token geliefert.");
+      }
+      return page.access_token;
+    }
+
+    const nextCursor = result.paging?.cursors?.after;
+    if (!result.paging?.next || !nextCursor || seenCursors.has(nextCursor)) break;
+    seenCursors.add(nextCursor);
+    params.set("after", nextCursor);
+  }
+
+  throw new Error("Der Systemnutzer hat keinen Zugriff auf die angegebene Seite „Sonnenkalender“.");
+}
+
 async function main([action = "vorschau", input, ...extra]) {
   if (extra.length) throw new Error("Zu viele Argumente.");
   if (action === "vorschau") {
@@ -64,12 +86,18 @@ async function main([action = "vorschau", input, ...extra]) {
     throw new Error("Aufrufe: vorschau [JJJJ-MM-TT], pruefen, veroeffentlichen <Textdatei>.");
   }
 
-  const { META_PAGE_ACCESS_TOKEN: token, META_PAGE_ID: pageId, META_GRAPH_VERSION: version } = process.env;
-  if (!token?.trim() || !/^\d+$/.test(pageId || "") || !/^v\d+\.\d+$/.test(version || "")) {
-    throw new Error("Bitte META_PAGE_ACCESS_TOKEN, META_PAGE_ID und META_GRAPH_VERSION konfigurieren.");
+  const {
+    META_PAGE_ACCESS_TOKEN: pageToken,
+    META_SYSTEM_USER_ACCESS_TOKEN: systemToken,
+    META_PAGE_ID: pageId,
+    META_GRAPH_VERSION: version,
+  } = process.env;
+  if ((!pageToken?.trim() && !systemToken?.trim()) || !/^\d+$/.test(pageId || "") || !/^v\d+\.\d+$/.test(version || "")) {
+    throw new Error("Bitte META_SYSTEM_USER_ACCESS_TOKEN oder META_PAGE_ACCESS_TOKEN, META_PAGE_ID und META_GRAPH_VERSION konfigurieren.");
   }
 
   const baseUrl = `https://graph.facebook.com/${version}`;
+  const token = pageToken?.trim() || await getPageToken(baseUrl, pageId, systemToken.trim());
   const page = await graphRequest(`${baseUrl}/me?fields=id,name`, token);
   if (page.id !== pageId || page.name !== "Sonnenkalender") {
     throw new Error("Der Token gehört nicht zur angegebenen Seite „Sonnenkalender“.");
