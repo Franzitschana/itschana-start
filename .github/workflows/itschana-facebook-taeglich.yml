@@ -1,5 +1,8 @@
 name: Itschana – tägliches Facebook-Tagesbild
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/itschana-facebook-taeglich.yml]
   schedule:
     - cron: '15 7 * * *'
       timezone: Europe/Vienna
@@ -10,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   tagesbild:
-    if: github.run_attempt == 1
+    if: github.run_attempt == 1 && (github.event_name == 'schedule' || github.event.head_commit.message == 'Make up missed Itschana Facebook post for December 9')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -44,7 +47,7 @@ jobs:
             const generator = require('./scripts/postgenerator.cjs');
             const date = generator.currentItschanaDate();
             const iso = calendar.isoFromDate(date);
-            if (iso < '2026-12-09') return;
+            if (iso < '2026-12-09' || (process.env.GITHUB_EVENT_NAME === 'push' && iso !== '2026-12-09')) return;
 
             const data = require('./data/itschana-flh.json');
             const number = calendar.kinForDate(date);
