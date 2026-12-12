@@ -30,7 +30,7 @@ jobs:
           iso=$(node -e 'const { ItschanaCalendar, currentItschanaDate } = require("./scripts/postgenerator.cjs"); console.log(ItschanaCalendar.isoFromDate(currentItschanaDate()));')
           echo "datum=$iso" >> "$GITHUB_OUTPUT"
           node scripts/postgenerator.cjs tagesbeitrag-pruefen "$iso"
-      - name: Tagesenergie lesen und Familienbild erzeugen
+      - name: Tagesenergie lesen und Tagesbild erzeugen
         if: steps.facebook.outputs.vorhanden == 'false'
         env:
           ITSCHANA_DATE: ${{ steps.facebook.outputs.datum }}
@@ -77,9 +77,9 @@ jobs:
                 figureText: figure.flhText,
                 date: iso,
                 resonance: [
-                  'Keep one family of exactly four clearly recognizable people at the center. Show them doing something together in a lively, candid scene. Use gestures, expressions and movement to make the given figure and tone felt.',
-                  'Choose a setting that fits this particular day energy. Draw from farms and animals, workplaces and businesses, airports and planes, busy streets and skyscrapers, rainforests and wildlife, or deserts and open landscapes. Use only the elements that belong in that scene.',
-                  'Give the surroundings their own movement: animals running, machinery at work, a plane lifting off, city traffic, wind in foliage or sand in the air. Choose details that reinforce the family action and this day energy. Make light and color expressive and keep the main action easy to see.'
+                  'Make the Itschana day energy the subject of a wide environmental scene. Express the figure and tone through the main event, movement, light, weather and color. Give the supporting wave a distinct visual role in the setting and atmosphere, without adding symbols.',
+                  'Select a setting and details that suit this specific day: landscape, wildlife, farms, forests, deserts, cities, workplaces, streets, vehicles or aircraft. Use only a coherent selection. Make the environment and its activity the strongest visual elements.',
+                  'Include exactly four people, all small and in the background. They can be unrelated, separated or engaged in different everyday activities. Avoid posing them as a family or group. Keep people out of the foreground and make the scene readable at a glance.'
                 ]
               })
             });
