@@ -1,7 +1,11 @@
 "use strict";
 
 const { appendFile, readFile } = require("node:fs/promises");
-const { ItschanaCalendar } = require("../itschana-calendar.js");
+const { readFileSync } = require("node:fs");
+const { runInNewContext } = require("node:vm");
+const calendarWindow = {};
+runInNewContext(readFileSync(require.resolve("../itschana-calendar.js"), "utf8"), { window: calendarWindow });
+const { ItschanaCalendar } = calendarWindow;
 const data = require("../data/itschana-flh.json");
 
 function currentItschanaDate(now = new Date()) {
@@ -206,4 +210,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { currentItschanaDate, draft, main };
+module.exports = { ItschanaCalendar, currentItschanaDate, draft, main };
