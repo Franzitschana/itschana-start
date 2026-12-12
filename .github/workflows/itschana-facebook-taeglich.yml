@@ -1,11 +1,11 @@
 name: Itschana – tägliches Facebook-Tagesbild
 on:
-  push:
-    branches: [main]
-    paths: [.github/workflows/itschana-facebook-taeglich.yml]
   schedule:
     - cron: '15 7 * * *'
       timezone: Europe/Vienna
+    - cron: '15 10 * * *'
+      timezone: Europe/Vienna
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -13,41 +13,39 @@ concurrency:
   cancel-in-progress: false
 jobs:
   tagesbild:
-    if: github.run_attempt == 1 && (github.event_name == 'schedule' || github.event.head_commit.message == 'Make up missed Itschana Facebook post for December 9')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Geprüften Postgenerator auschecken
+      - name: Aktuellen Itschana-Kalender und Postgenerator auschecken
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: cde578ff027142052c78374571a64d2e45182496
           persist-credentials: false
-      - name: Aktuellen Itschana-Kalender auschecken
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          path: aktuelle-quellen
-          persist-credentials: false
+      - name: Veröffentlichungen für den heutigen Itschana-Tag prüfen
+        id: facebook
+        env:
+          META_SYSTEM_USER_ACCESS_TOKEN: ${{ secrets.META_SYSTEM_USER_ACCESS_TOKEN }}
+          META_PAGE_ID: '1729111287110987'
+          META_GRAPH_VERSION: 'v27.0'
+        run: |
+          iso=$(node -e 'const { ItschanaCalendar } = require("./itschana-calendar.js"); const { currentItschanaDate } = require("./scripts/postgenerator.cjs"); console.log(ItschanaCalendar.isoFromDate(currentItschanaDate()));')
+          echo "datum=$iso" >> "$GITHUB_OUTPUT"
+          node scripts/postgenerator.cjs tagesbeitrag-pruefen "$iso"
       - name: Tagesenergie lesen und Familienbild erzeugen
+        if: steps.facebook.outputs.vorhanden == 'false'
+        env:
+          ITSCHANA_DATE: ${{ steps.facebook.outputs.datum }}
         id: bild
         run: |
-          cp aktuelle-quellen/data/itschana-flh.json data/itschana-flh.json
-          cp aktuelle-quellen/itschana-calendar.js "$RUNNER_TEMP/itschana-calendar.js"
           node <<'NODE'
-          const { readFile, writeFile } = require('node:fs/promises');
+          const { writeFile } = require('node:fs/promises');
           const { join } = require('node:path');
-          const { runInNewContext } = require('node:vm');
+          const { ItschanaCalendar: calendar } = require('./itschana-calendar.js');
 
           async function generate() {
             const temp = process.env.RUNNER_TEMP;
-            const source = await readFile(join(temp, 'itschana-calendar.js'), 'utf8');
-            const calendarContext = { window: {}, module: { exports: {} } };
-            runInNewContext(source, calendarContext);
-            const calendar = calendarContext.window.ItschanaCalendar ||
-              calendarContext.module.exports.ItschanaCalendar;
-            const generator = require('./scripts/postgenerator.cjs');
-            const date = generator.currentItschanaDate();
-            const iso = calendar.isoFromDate(date);
-            if (iso < '2026-12-09' || (process.env.GITHUB_EVENT_NAME === 'push' && iso !== '2026-12-09')) return;
+            const iso = process.env.ITSCHANA_DATE;
+            const date = calendar.dateFromIso(iso);
+            if (!date) throw new Error('Das geprüfte Itschana-Datum fehlt.');
 
             const data = require('./data/itschana-flh.json');
             const number = calendar.kinForDate(date);
