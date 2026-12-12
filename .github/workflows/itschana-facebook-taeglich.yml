@@ -27,7 +27,7 @@ jobs:
           META_PAGE_ID: '1729111287110987'
           META_GRAPH_VERSION: 'v27.0'
         run: |
-          iso=$(node -e 'const { ItschanaCalendar } = require("./itschana-calendar.js"); const { currentItschanaDate } = require("./scripts/postgenerator.cjs"); console.log(ItschanaCalendar.isoFromDate(currentItschanaDate()));')
+          iso=$(node -e 'const { ItschanaCalendar, currentItschanaDate } = require("./scripts/postgenerator.cjs"); console.log(ItschanaCalendar.isoFromDate(currentItschanaDate()));')
           echo "datum=$iso" >> "$GITHUB_OUTPUT"
           node scripts/postgenerator.cjs tagesbeitrag-pruefen "$iso"
       - name: Tagesenergie lesen und Familienbild erzeugen
@@ -39,7 +39,7 @@ jobs:
           node <<'NODE'
           const { writeFile } = require('node:fs/promises');
           const { join } = require('node:path');
-          const { ItschanaCalendar: calendar } = require('./itschana-calendar.js');
+          const { ItschanaCalendar: calendar } = require('./scripts/postgenerator.cjs');
 
           async function generate() {
             const temp = process.env.RUNNER_TEMP;
