@@ -98,6 +98,25 @@ async function findDailyPost(baseUrl, pageId, token, iso) {
   }
 }
 
+async function checkTokenExpiry(baseUrl, appToken, tokens) {
+  if (!appToken?.trim()) throw new Error("META_APP_ACCESS_TOKEN fehlt für die Ablaufprüfung.");
+  const now = Math.floor(Date.now() / 1000);
+  for (const [label, token] of tokens) {
+    const params = new URLSearchParams({ input_token: token });
+    const result = await graphRequest(`${baseUrl}/debug_token?${params}`, appToken.trim());
+    if (result.data?.is_valid !== true) throw new Error(`Meta meldet den ${label} als ungültig.`);
+    const expiration = [result.data.expires_at, result.data.data_access_expires_at];
+    if (!expiration.some(Number.isInteger)) throw new Error(`Meta liefert für den ${label} kein prüfbares Ablaufdatum.`);
+    const upcoming = expiration.filter(value => Number.isInteger(value) && value > 0);
+    const next = Math.min(...upcoming);
+    if (next <= now) throw new Error(`Die Gültigkeit oder der Datenzugriff des ${label}s ist abgelaufen.`);
+    if (next <= now + 7 * 86400) {
+      console.log(`::warning::${label} läuft spätestens am ${new Date(next * 1000).toISOString().slice(0, 10)} ab.`);
+    }
+  }
+  console.log("Meta-Ablaufprüfung abgeschlossen.");
+}
+
 async function main([action = "vorschau", input, photo, ...extra]) {
   if (extra.length || (photo && action !== "veroeffentlichen")) throw new Error("Zu viele Argumente.");
   if (action === "vorschau") {
@@ -106,8 +125,8 @@ async function main([action = "vorschau", input, photo, ...extra]) {
     console.log(draft(date));
     return;
   }
-  if (!(action === "pruefen" && !input) && !(["tagesbeitrag-pruefen", "veroeffentlichen"].includes(action) && input)) {
-    throw new Error("Aufrufe: vorschau [JJJJ-MM-TT], pruefen, tagesbeitrag-pruefen <Datum>, veroeffentlichen <Textdatei> [JPEG-Datei].");
+  if (!(["pruefen", "schluessel-pruefen"].includes(action) && !input) && !(["tagesbeitrag-pruefen", "veroeffentlichen"].includes(action) && input)) {
+    throw new Error("Aufrufe: vorschau [JJJJ-MM-TT], pruefen, schluessel-pruefen, tagesbeitrag-pruefen <Datum>, veroeffentlichen <Textdatei> [JPEG-Datei].");
   }
 
   const {
@@ -131,6 +150,14 @@ async function main([action = "vorschau", input, photo, ...extra]) {
     return;
   }
 
+  if (action === "schluessel-pruefen") {
+    const tokens = [["Seitenschlüssel", token]];
+    if (systemToken?.trim() && systemToken.trim() !== token) {
+      tokens.push(["Systemnutzerschlüssel", systemToken.trim()]);
+    }
+    await checkTokenExpiry(baseUrl, process.env.META_APP_ACCESS_TOKEN, tokens);
+    return;
+  }
   if (action === "tagesbeitrag-pruefen") {
     const existing = await findDailyPost(baseUrl, pageId, token, input);
     console.log(existing ? `Tagesbeitrag vorhanden: ${existing.id}` : "Kein Tagesbeitrag gefunden.");
