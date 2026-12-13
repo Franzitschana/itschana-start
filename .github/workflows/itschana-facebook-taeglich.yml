@@ -1,10 +1,5 @@
 name: Itschana – tägliches Facebook-Tagesbild
 on:
-  schedule:
-    - cron: '15 7 * * *'
-      timezone: Europe/Vienna
-    - cron: '15 10 * * *'
-      timezone: Europe/Vienna
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,6 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   tagesbild:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
