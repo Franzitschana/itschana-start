@@ -1,0 +1,97 @@
+name: Itschana – Tagesbild für die MedienWelt
+on:
+  schedule:
+    - cron: '23 3 * * *'
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/itschana-medienwelt-tagesbild.yml'
+permissions:
+  contents: write
+concurrency:
+  group: itschana-medienwelt-tagesbild
+  cancel-in-progress: false
+jobs:
+  tagesbild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Itschana-Kalender auschecken
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Tagesdatum prüfen
+        id: datum
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { ItschanaCalendar, currentItschanaDate } = require('./scripts/postgenerator.cjs');
+          const date = ItschanaCalendar.isoFromDate(currentItschanaDate());
+          const path = 'data/medienwelt-tagesbild.json';
+          const ready = fs.existsSync(path) && JSON.parse(fs.readFileSync(path, 'utf8')).date === date;
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `date=${date}\nready=${ready}\n`);
+          NODE
+      - name: Tagesbild erzeugen
+        if: steps.datum.outputs.ready == 'false'
+        env:
+          ITSCHANA_DATE: ${{ steps.datum.outputs.date }}
+        run: |
+          node <<'NODE'
+          const { writeFile } = require('node:fs/promises');
+          const { ItschanaCalendar: calendar } = require('./scripts/postgenerator.cjs');
+
+          async function generate() {
+            const iso = process.env.ITSCHANA_DATE;
+            const date = calendar.dateFromIso(iso);
+            if (!date) throw new Error('Das geprüfte Itschana-Datum fehlt.');
+
+            const data = require('./data/itschana-flh.json');
+            const number = calendar.kinForDate(date);
+            const kin = data.kins.find(entry => entry.number === number);
+            const tone = data.tones.find(entry => entry.number === kin.toneNumber);
+            const figure = data.figures.find(entry => entry.number === kin.figureNumber);
+            const wave = data.figures.find(entry => entry.number === kin.waveFigureNumber);
+            const response = await fetch('https://itschana-start.vercel.app/api/tagesbild', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              redirect: 'error',
+              signal: AbortSignal.timeout(240000),
+              body: JSON.stringify({
+                kin: number,
+                tone: tone.number,
+                toneKeyword: tone.keyword,
+                displayName: kin.name,
+                waveName: wave.name,
+                toneText: tone.flhText,
+                figureText: figure.flhText,
+                date: iso,
+                resonance: [
+                  'Make the Itschana day energy the subject of a wide environmental scene. Express the figure and tone through the main event, movement, light, weather and color. Give the supporting wave a distinct visual role in the setting and atmosphere, without adding symbols.',
+                  'Select a setting and details that suit this specific day: landscape, wildlife, farms, forests, deserts, cities, workplaces, streets, vehicles or aircraft. Use only a coherent selection. Make the environment and its activity the strongest visual elements.',
+                  'Include exactly four people, all small and in the background. They can be unrelated, separated or engaged in different everyday activities. Avoid posing them as a family or group. Keep people out of the foreground and make the scene readable at a glance.'
+                ]
+              })
+            });
+            if (!response.ok) throw new Error('Tagesbildgenerator: HTTP ' + response.status);
+            const result = await response.json();
+            const image = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(result.image || '');
+            if (!image) throw new Error('Der Tagesbildgenerator hat kein PNG geliefert.');
+            await writeFile('data/medienwelt-tagesbild.json', JSON.stringify({ date: iso, image: result.image }) + '\n');
+          }
+
+          generate().catch(error => {
+            console.error(error.message);
+            process.exitCode = 1;
+          });
+          NODE
+      - name: Tagesbild für die Website speichern
+        if: steps.datum.outputs.ready == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/medienwelt-tagesbild.json
+          git commit -m "Itschana-Tagesbild für die MedienWelt aktualisieren"
+          git pull --rebase origin main
+          git push origin HEAD:main
