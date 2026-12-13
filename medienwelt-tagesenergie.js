@@ -42,7 +42,8 @@
       details.textContent = dateLabel.format(date) + " · Ton " + tone.number + " · " + tone.keyword + " · Welle " + wave.name;
 
       if (image.dataset.date === iso && !image.hidden) return;
-      const response = await fetch("data/medienwelt-tagesbild.json", { cache: "no-cache" });
+      const publishedImage = "https://raw.githubusercontent.com/Franzitschana/itschana-start/main/data/medienwelt-tagesbild.json";
+      const response = await fetch(publishedImage, { cache: "no-cache" });
       if (!response.ok) return;
       const result = await response.json();
       if (currentRevision !== revision || result.date !== iso ||
