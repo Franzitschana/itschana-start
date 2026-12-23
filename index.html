@@ -39,6 +39,7 @@
 #zeitraum .resonanz-raum{box-sizing:border-box;margin:18px 0 0;max-width:none;padding:14px;text-align:left}
 #jahreslauf{display:grid;align-content:center;gap:12px;min-height:166px;margin:12px 0;padding:0 16px;background:#fff8eb;color:#64471c;border-radius:12px;font-weight:600}
 #jahreslauf span+span{border-top:1px solid #e6d6ba;padding-top:10px}
+#mondlauf:not(:empty){display:block;white-space:pre-line;font-weight:600;color:#20564e;margin-top:8px}
 #startzeichen:not([hidden]){display:grid;justify-items:center;gap:7px;width:104px;margin:10px auto 16px}
 #startzeichen .glyph-symbol{width:100%;aspect-ratio:1;background-image:url("itschana-glyphs-sprite.png");background-repeat:no-repeat;background-size:500% 500%}
 #startzeichen .tone-mark{min-height:29px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
@@ -65,7 +66,7 @@
 <p>Familien, Schulen, Betriebe und Behörden brauchen ein gemeinsames Datum. So können wir uns verabreden, Arbeitszeiten planen und Fristen einhalten.</p>
 <p><b>Was steht heute für mich an?</b></p></article>
 <article><h3>Itschana-Kalender</h3>
-<strong id="monddatum"></strong><br><span id="startzeichen" hidden aria-hidden="true"><span class="tone-mark" id="startton"></span><span class="glyph-symbol"></span></span><strong id="raumkin"></strong>
+<strong id="monddatum"></strong><span id="mondlauf"></span><span id="startzeichen" hidden aria-hidden="true"><span class="tone-mark" id="startton"></span><span class="glyph-symbol"></span></span><strong id="raumkin"></strong>
 <p>Wer den eigenen Alltag bewusster beobachten möchte, findet in Glyphe, Ton und Welle einen täglichen Impuls. Über mehrere Tage kannst du vergleichen, was sich wiederholt und was dich überrascht.</p>
 <p><b>Was nehme ich heute in mir und um mich herum wahr?</b></p>
 <a href="tageszeitraum.html">Glyphe, Ton und Welle ansehen</a></article>
@@ -102,10 +103,14 @@ function civilDetails(now){
 function moonDate(day){
  const m=day.getMonth(), d=day.getDate();
  const year=day.getFullYear()+Number(m===11 && d>=21);
- if(m===11 && d===21) return 'Grüner Tag · Yule vor dem Jahr '+year;
+ if(m===11 && d===21) return ['Grüner Tag · Yule vor dem Jahr '+year,'Tag 0 · außerhalb der 13 Monde'];
  const offset=(Date.UTC(day.getFullYear(),m,d)-Date.UTC(year-1,11,22))/86400000;
- if(offset>=364) return 'Übergang vor Yule · Jahr '+year;
- return (offset%28+1)+'. Tag im '+(Math.floor(offset/28)+1)+'. Mond des Jahres '+year;
+ const length=13*28;
+ if(offset>=length) return ['Übergang vor Yule · Jahr '+year,'Die 13 Monde sind abgeschlossen.'];
+ const moon=Math.floor(offset/28)+1, date=offset%28+1;
+ const ordinal=(moon-1)*28+date, left=length-ordinal;
+ const remaining=left===0?'Keine weiteren Mondtage bis zum Grünen Tag.':'Noch '+left+(left===1?' Mondtag':' Mondtage')+' bis zum Grünen Tag';
+ return [date+'. Tag im '+moon+'. Mond des Jahres '+year,ordinal+'. Tag im Jahr (von 364)\n'+remaining];
 }
 function refresh(){
  const now=new Date(), cal=window.ItschanaCalendar;
@@ -114,7 +119,9 @@ function refresh(){
  document.querySelectorAll('#jahreslauf span').forEach((el,i)=>{if(el.textContent!==details[i]) el.textContent=details[i]});
  if(!cal){room.textContent='KIN im Tagesraum nachlesen';return}
  const day=cal.today(now), n=cal.kinForDate(day), k=kins.find(x=>x.number===n);
- document.getElementById('monddatum').textContent=moonDate(day);
+ const [moonLabel,moonCount]=moonDate(day);
+ document.getElementById('monddatum').textContent=moonLabel;
+ document.getElementById('mondlauf').textContent=moonCount;
  const sign=document.getElementById('startzeichen');
  if(k && sign.dataset.kin!==String(n)){
    const index=k.figureNumber-1;
