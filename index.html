@@ -29,13 +29,69 @@
 </style>
   <meta property="og:title" content="Itschana · Dein Wegweiser" />
   <meta property="og:description" content="Finde das heutige KIN, den Podcast, das Goldene Buch und die Projekte von RESET." />
-</head>
+<style>
+#zeitraum{box-sizing:border-box;max-width:950px;margin:22px auto;padding:clamp(12px,3vw,24px);background:#fffaf2;border:1px solid #d8c6a5;border-radius:20px;color:#29251f;line-height:1.55}
+#zeitraum h2,#zeitraum h3{margin:0 0 12px;color:#245c57}
+.zeitpaar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.zeitpaar article{padding:18px;background:white;border-radius:14px;border-top:4px solid #b78a45;text-align:left}
+.zeitpaar article+article{background:#edf6f1;border-color:#30796e}
+.zeitpaar strong,.zeitpaar a{color:#20564e}
+#zeitraum .resonanz-raum{box-sizing:border-box;margin:18px 0 0;max-width:none;padding:14px;text-align:left}
+#zeitraum textarea{display:block;width:100%;box-sizing:border-box;font:inherit;margin:8px 0}
+#zeitraum button{white-space:normal;max-width:100%}
+#resonanzen-liste{max-height:14rem;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+</style></head>
 <body>
 
   <nav class="visitor-nav" aria-label="Hauptnavigation"><a href="index.html" aria-current="page">Start</a><a href="#wegweiser">Wegweiser</a><a href="tageszeitraum.html">Tagesraum</a><a href="wirkwelt.html">WirkWelt · Rote Erde</a><a href="medienwelt.html">MedienWelt</a><a href="musikwelt.html">MusikWelt</a><a href="wissensraum.html">Wissensraum</a><a href="familienwelt.html">FamilienWelt</a><a href="goldenes-buch.html">Goldenes Buch</a><a href="podcast-heute.html">Podcast</a><a href="reset.html">RESET</a><a href="webinar.html">Webinar</a><a href="vision.html">Vision</a><a href="index.html#spenden">Spenden</a><a href="kontakt.html">Kontakt</a><a href="wochenueberblick.html">Wochenüberblick</a><a href="buergerfragen.html">Bürgerfragen</a></nav>
 
   <main>
 <section id="besuchereinstieg" aria-labelledby="besucher-titel" style="max-width:950px;margin:20px auto;padding:22px;border:1px solid #d8c6a5;border-radius:20px;background:#fffaf2;color:#29251f"><h1 id="besucher-titel" style="margin:0 0 8px">Itschana lebt 🌞</h1><p>Ein Raum für dein Leben, deine Zeit und deine Wahrnehmung.</p><h2 style="font-size:1.25rem">Was bewegt dich heute?</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px"><a href="tageszeitraum.html" style="display:block;padding:16px;border:1px solid #d8c6a5;border-radius:14px;background:#fff;color:#493b25;text-decoration:none;text-align:left"><span aria-hidden="true" style="font-size:1.5rem">☀</span> <strong>Meinen Tag entdecken</strong><span style="display:block;font-size:.95rem;margin-top:6px">Tagesenergie und Wahrnehmung</span></a><a href="wochenueberblick.html" style="display:block;padding:16px;border:1px solid #d8c6a5;border-radius:14px;background:#fff;color:#493b25;text-decoration:none;text-align:left"><span aria-hidden="true" style="font-size:1.5rem">◎</span> <strong>Mich informieren</strong><span style="display:block;font-size:.95rem;margin-top:6px">Was bewegt unsere Gesellschaft?</span></a><a href="goldenes-buch.html" style="display:block;padding:16px;border:1px solid #d8c6a5;border-radius:14px;background:#fff;color:#493b25;text-decoration:none;text-align:left"><span aria-hidden="true" style="font-size:1.5rem">◇</span> <strong>Mein Leben bewahren</strong><span style="display:block;font-size:.95rem;margin-top:6px">Das Goldene Buch Deines Lebens</span></a><a href="musikwelt.html" style="display:block;padding:16px;border:1px solid #d8c6a5;border-radius:14px;background:#fff;color:#493b25;text-decoration:none;text-align:left"><span aria-hidden="true" style="font-size:1.5rem">♫</span> <strong>Hören und empfinden</strong><span style="display:block;font-size:.95rem;margin-top:6px">Musik und Lebensgeschichten</span></a><a href="reset.html#spielwiese" style="display:block;padding:16px;border:1px solid #d8c6a5;border-radius:14px;background:#fff;color:#493b25;text-decoration:none;text-align:left"><span aria-hidden="true" style="font-size:1.5rem">✦</span> <strong>Mich selbst entdecken</strong><span style="display:block;font-size:.95rem;margin-top:6px">Drei Minuten für meine Wahrnehmung</span></a></div><p>Du entscheidest, welchen Raum du betreten möchtest. <a href="#wegweiser">Alle Angebote im Wegweiser</a> · <a href="#was-ist-itschana">Was ist Itschana?</a></p></section>
+<section id="zeitraum" aria-labelledby="zeit-titel">
+<h2 id="zeit-titel">Ein Tag, zwei Kalender</h2>
+<div class="zeitpaar">
+<article><h3>Gregorianischer Kalender</h3>
+<strong id="zivil"></strong>
+<p>Familien, Schulen, Betriebe und Behörden brauchen ein gemeinsames Datum. So können wir uns verabreden, Arbeitszeiten planen und Fristen einhalten.</p>
+<p><b>Was steht heute für mich an?</b></p></article>
+<article><h3>Itschana-Kalender</h3>
+<strong id="raumkin"></strong>
+<p>Wer den eigenen Alltag bewusster beobachten möchte, findet in Glyphe, Ton und Welle einen täglichen Impuls. Über mehrere Tage kannst du vergleichen, was sich wiederholt und was dich überrascht.</p>
+<p><b>Was nehme ich heute in mir und um mich herum wahr?</b></p>
+<a href="tageszeitraum.html">Glyphe, Ton und Welle ansehen</a></article>
+</div>
+<section class="resonanz-raum">
+  <h3>Mein persönlicher Beobachtungsraum</h3>
+  <p>Was hast du heute erlebt? Wie hast du dich dabei gefühlt? Wo passt der Tagesimpuls zu deinem Erleben und wo weicht es davon ab?</p>
+
+  <label for="start-resonanz">Meine Beobachtung</label><textarea id="start-resonanz" placeholder="Heute ist mir aufgefallen …" rows="4"></textarea>
+
+  <button>Für mich speichern</button><span id="merkhilfe" role="status"></span>
+      <div id="resonanzen-liste"></div>
+
+<p class="resonanz-hinweis">
+  Deine Resonanz bleibt nur in diesem Browser auf deinem Gerät. Beim Löschen der Browserdaten kann sie verloren gehen. <button type="button" id="resonanz-export">Meine Notizen mitnehmen</button>
+</p>
+</section>
+</section>
+<script src="itschana-calendar.js"></script>
+<script>
+(()=>{
+const civil=document.getElementById('zivil'), room=document.getElementById('raumkin');
+let kins=[];
+function refresh(){
+ const now=new Date(), cal=window.ItschanaCalendar;
+ civil.textContent=now.toLocaleDateString('de-AT',{dateStyle:'full'});
+ if(!cal){room.textContent='KIN im Tagesraum nachlesen';return}
+ const day=cal.today(now), n=cal.kinForDate(day), k=kins.find(x=>x.number===n);
+ room.textContent='KIN '+n+(k?' · '+k.name+' · Ton '+k.toneNumber:'')+(day.getDate()!==now.getDate()?' (bis 03:08 Uhr gilt noch der Vortag)':'');
+}
+refresh();
+fetch('data/itschana-flh.json').then(r=>r.json()).then(d=>{kins=d.kins;refresh()}).catch(()=>{});
+setInterval(refresh,15000);
+document.addEventListener('visibilitychange',refresh);
+})();
+</script>
 <section id="wandkalender-2027" aria-labelledby="wandkalender-titel" style="box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px;max-width:950px;margin:20px auto;padding:clamp(16px,3vw,26px);background:#fffaf0;color:#312417;border:1px solid #ddc99d;border-radius:16px;text-align:left">
   <img src="wandkalender-2027.jpg" width="440" height="622" style="display:block;width:170px;max-width:100%;height:auto;border-radius:5px;box-shadow:0 4px 12px #31241733" alt="Titelblatt mit den 13 Mondglyphen rund um den Gelben kosmischen Stern">
   <div style="flex:1 1 330px;min-width:0">
@@ -227,20 +283,7 @@
   <p>Du darfst eintreten, hören und dich im Raum bewegen.</p>
 </section>
 
-    <section class="resonanz-raum">
-  <h3>Resonanzraum</h3>
-  <p>Wenn dich dieser Raum berührt hat, darfst du etwas hierlassen.</p>
-  <p>Ein Wort. Ein Gefühl. Ein Gedanke.</p>
-
-  <label for="start-resonanz">Meine Resonanz</label><textarea id="start-resonanz" placeholder="Deine Resonanz..." rows="4"></textarea>
-
-  <button>Für mich speichern</button>
-      <div id="resonanzen-liste"></div>
-
-<p class="resonanz-hinweis">
-  Deine Resonanz bleibt nur in diesem Browser auf deinem Gerät. Beim Löschen der Browserdaten kann sie verloren gehen. <button type="button" id="resonanz-export">Meine Notizen mitnehmen</button>
-</p>
-</section>
+    
     
     <section>
       <h2 id="was-ist-itschana">Was ist Itschana?</h2>
@@ -282,7 +325,7 @@
   const button = document.querySelector(".resonanz-raum button");
   const liste = document.getElementById("resonanzen-liste");
 
-  let resonanzen = JSON.parse(localStorage.getItem("resonanzen")) || [];
+  let resonanzen=[]; try {resonanzen=JSON.parse(localStorage.getItem("resonanzen"))||[]} catch {}
 
   function anzeigen() {
     liste.innerHTML = "";
@@ -300,9 +343,15 @@
     const text = textarea.value.trim();
     if (!text) return;
 
-    resonanzen.push(text);
+    const now=new Date(),cal=window.ItschanaCalendar;
+    const tag=now.toLocaleDateString('de-AT')+(cal?' · KIN '+cal.kinForDate(cal.today(now)):'');
+    try {
+    resonanzen=JSON.parse(localStorage.getItem("resonanzen")||"[]");
+    resonanzen.unshift(tag+'\n'+text);
     localStorage.setItem("resonanzen", JSON.stringify(resonanzen));
 
+    } catch {document.getElementById('merkhilfe').textContent=' Speichern im Browser nicht möglich.';return}
+    document.getElementById('merkhilfe').textContent=' Im Browser gespeichert.';
     anzeigen();
     textarea.value = "";
   });
