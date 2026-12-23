@@ -37,6 +37,13 @@
 .zeitpaar article+article{background:#edf6f1;border-color:#30796e}
 .zeitpaar strong,.zeitpaar a{color:#20564e}
 #zeitraum .resonanz-raum{box-sizing:border-box;margin:18px 0 0;max-width:none;padding:14px;text-align:left}
+#startzeichen:not([hidden]){display:grid;justify-items:center;gap:7px;width:104px;margin:10px auto 16px}
+#startzeichen .glyph-symbol{width:100%;aspect-ratio:1;background-image:url("itschana-glyphs-sprite.png");background-repeat:no-repeat;background-size:500% 500%}
+#startzeichen .tone-mark{min-height:29px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+#startzeichen .tone-points,#startzeichen .tone-bars{display:flex;align-items:center;justify-content:center;gap:7px}
+#startzeichen .tone-bars{flex-direction:column;gap:4px}
+#startzeichen .tone-point{width:9px;height:9px;background:#27241f;border-radius:50%}
+#startzeichen .tone-bar{width:54px;height:6px;background:#27241f;border-radius:999px}
 #zeitraum textarea{display:block;width:100%;box-sizing:border-box;font:inherit;margin:8px 0}
 #zeitraum button{white-space:normal;max-width:100%}
 #resonanzen-liste{max-height:14rem;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -55,7 +62,7 @@
 <p>Familien, Schulen, Betriebe und Behörden brauchen ein gemeinsames Datum. So können wir uns verabreden, Arbeitszeiten planen und Fristen einhalten.</p>
 <p><b>Was steht heute für mich an?</b></p></article>
 <article><h3>Itschana-Kalender</h3>
-<strong id="monddatum"></strong><br><strong id="raumkin"></strong>
+<strong id="monddatum"></strong><br><span id="startzeichen" hidden aria-hidden="true"><span class="tone-mark" id="startton"></span><span class="glyph-symbol"></span></span><strong id="raumkin"></strong>
 <p>Wer den eigenen Alltag bewusster beobachten möchte, findet in Glyphe, Ton und Welle einen täglichen Impuls. Über mehrere Tage kannst du vergleichen, was sich wiederholt und was dich überrascht.</p>
 <p><b>Was nehme ich heute in mir und um mich herum wahr?</b></p>
 <a href="tageszeitraum.html">Glyphe, Ton und Welle ansehen</a></article>
@@ -79,6 +86,7 @@
 (()=>{
 const civil=document.getElementById('zivil'), room=document.getElementById('raumkin');
 let kins=[];
+  function renderToneMark(toneNumber){const mark=document.getElementById("startton"),bars=Math.floor(toneNumber/5),points=toneNumber%5,parts=[];if(points){const row=document.createElement("span");row.className="tone-points";for(let i=0;i<points;i++){const p=document.createElement("i");p.className="tone-point";row.appendChild(p)}parts.push(row)}if(bars){const stack=document.createElement("span");stack.className="tone-bars";for(let i=0;i<bars;i++){const b=document.createElement("i");b.className="tone-bar";stack.appendChild(b)}parts.push(stack)}mark.replaceChildren(...parts)}
 function moonDate(day){
  const m=day.getMonth(), d=day.getDate();
  const year=day.getFullYear()+Number(m===11 && d>=21);
@@ -93,6 +101,14 @@ function refresh(){
  if(!cal){room.textContent='KIN im Tagesraum nachlesen';return}
  const day=cal.today(now), n=cal.kinForDate(day), k=kins.find(x=>x.number===n);
  document.getElementById('monddatum').textContent=moonDate(day);
+ const sign=document.getElementById('startzeichen');
+ if(k && sign.dataset.kin!==String(n)){
+   const index=k.figureNumber-1;
+   sign.querySelector('.glyph-symbol').style.backgroundPosition=(index%5)*25+'% '+Math.floor(index/5)*25+'%';
+   renderToneMark(k.toneNumber);
+   sign.dataset.kin=String(n);
+   sign.hidden=false;
+ }
  room.textContent='KIN '+n+(k?' · '+k.name+' · Ton '+k.toneNumber:'')+(day.getDate()!==now.getDate()?' (bis 03:08 Uhr gilt noch der Vortag)':'');
 }
 refresh();
