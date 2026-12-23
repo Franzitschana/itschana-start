@@ -37,6 +37,8 @@
 .zeitpaar article+article{background:#edf6f1;border-color:#30796e}
 .zeitpaar strong,.zeitpaar a{color:#20564e}
 #zeitraum .resonanz-raum{box-sizing:border-box;margin:18px 0 0;max-width:none;padding:14px;text-align:left}
+#jahreslauf{display:grid;align-content:center;gap:12px;min-height:166px;margin:12px 0;padding:0 16px;background:#fff8eb;color:#64471c;border-radius:12px;font-weight:600}
+#jahreslauf span+span{border-top:1px solid #e6d6ba;padding-top:10px}
 #startzeichen:not([hidden]){display:grid;justify-items:center;gap:7px;width:104px;margin:10px auto 16px}
 #startzeichen .glyph-symbol{width:100%;aspect-ratio:1;background-image:url("itschana-glyphs-sprite.png");background-repeat:no-repeat;background-size:500% 500%}
 #startzeichen .tone-mark{min-height:29px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
@@ -59,6 +61,7 @@
 <div class="zeitpaar">
 <article><h3>Gregorianischer Kalender</h3>
 <strong id="zivil"></strong>
+<div id="jahreslauf"><span></span><span></span><span></span></div>
 <p>Familien, Schulen, Betriebe und Behörden brauchen ein gemeinsames Datum. So können wir uns verabreden, Arbeitszeiten planen und Fristen einhalten.</p>
 <p><b>Was steht heute für mich an?</b></p></article>
 <article><h3>Itschana-Kalender</h3>
@@ -87,6 +90,15 @@
 const civil=document.getElementById('zivil'), room=document.getElementById('raumkin');
 let kins=[];
   function renderToneMark(toneNumber){const mark=document.getElementById("startton"),bars=Math.floor(toneNumber/5),points=toneNumber%5,parts=[];if(points){const row=document.createElement("span");row.className="tone-points";for(let i=0;i<points;i++){const p=document.createElement("i");p.className="tone-point";row.appendChild(p)}parts.push(row)}if(bars){const stack=document.createElement("span");stack.className="tone-bars";for(let i=0;i<bars;i++){const b=document.createElement("i");b.className="tone-bar";stack.appendChild(b)}parts.push(stack)}mark.replaceChildren(...parts)}
+function civilDetails(now){
+ const year=now.getFullYear(), day=86400000;
+ const date=Date.UTC(year,now.getMonth(),now.getDate());
+ const thursday=date+(4-(new Date(date).getUTCDay()||7))*day;
+ const week=1+Math.floor((thursday-Date.UTC(new Date(thursday).getUTCFullYear(),0,1))/(7*day));
+ const ordinal=1+(date-Date.UTC(year,0,1))/day;
+ const left=(Date.UTC(year,11,31)-date)/day;
+ return ['Kalenderwoche '+week,ordinal+'. Tag im Jahr',left===0?'Heute ist der letzte Tag des Jahres':'Noch '+left+(left===1?' Tag':' Tage')+' bis zum Jahresende'];
+}
 function moonDate(day){
  const m=day.getMonth(), d=day.getDate();
  const year=day.getFullYear()+Number(m===11 && d>=21);
@@ -98,6 +110,8 @@ function moonDate(day){
 function refresh(){
  const now=new Date(), cal=window.ItschanaCalendar;
  civil.textContent=now.toLocaleDateString('de-AT',{dateStyle:'full'});
+ const details=civilDetails(now);
+ document.querySelectorAll('#jahreslauf span').forEach((el,i)=>{if(el.textContent!==details[i]) el.textContent=details[i]});
  if(!cal){room.textContent='KIN im Tagesraum nachlesen';return}
  const day=cal.today(now), n=cal.kinForDate(day), k=kins.find(x=>x.number===n);
  document.getElementById('monddatum').textContent=moonDate(day);
