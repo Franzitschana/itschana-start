@@ -24,9 +24,17 @@
 .nova-book-listen:focus-visible{outline:3px solid #80581d;outline-offset:3px}
 </style>
 <script defer src="/itschana-webanalytics.js"></script>
+<link rel="stylesheet" href="itschana-navigation.css?v=20261225">
 </head>
 <body>
-  <nav class="nav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="tageszeitraum.html">Tagesraum</a><a href="familienwelt.html">FamilienWelt</a><a href="goldenes-buch.html" aria-current="page">Goldenes Buch</a><a href="kontakt.html">Kontakt</a></nav>
+  <nav class="itschana-hauptmenue" aria-label="Hauptnavigation">
+  <a class="itschana-menue-start" href="index.html">Start</a>
+  <details><summary>Zeit &amp; Kalender</summary><div class="itschana-menue-links"><a href="tageszeitraum.html">Tagesraum</a><a href="index.html#zeitraum">Ein Tag, zwei Kalender</a><a href="index.html#wandkalender-2027">Wandkalender 2027</a><a href="index.html#jahresbeginn-2027">Jahreserklärung &amp; ForschungsRaum</a><a href="index.html#itschana-begriffe">KIN, Glyphe, Ton und Welle</a><a href="welle-niwanes.html">Niwanes</a><a href="tagesgalerie.html">Tagesgalerie</a><a href="geburtstagsraum.html">Geburtstagsraum</a></div></details>
+  <details class="itschana-menue-aktiv"><summary>Leben &amp; Erinnerung</summary><div class="itschana-menue-links"><a href="reset.html#spielwiese">Spielwiese · Selbstbeobachtung</a><a href="familienwelt.html">FamilienWelt</a><a href="goldenes-buch.html" aria-current="page">Goldenes Buch</a></div></details>
+  <details><summary>Gesellschaft &amp; Wissen</summary><div class="itschana-menue-links"><a href="wirkwelt.html">WirkWelt · Rote Erde</a><a href="medienwelt.html">MedienWelt</a><a href="wissensraum.html">Wissensraum</a><a href="wochenueberblick.html">Wochenüberblick</a><a href="buergerfragen.html">Bürgerfragen</a></div></details>
+  <details><summary>Kultur &amp; Begegnung</summary><div class="itschana-menue-links"><a href="musikwelt.html">MusikWelt</a><a href="podcast-heute.html">Podcast</a><a href="podcast-archiv.html">Podcast-Archiv</a><a href="webinar.html">Webinar</a></div></details>
+  <details><summary>Verein &amp; Kontakt</summary><div class="itschana-menue-links"><a href="reset.html">RESET</a><a href="vision.html">Vision</a><a href="reset.html#foerderraum">Förderraum</a><a href="index.html#spenden">Spenden</a><a href="redaktion.html">Redaktion &amp; Arbeitsweise</a><a href="kontakt.html">Kontakt</a><a href="index.html#wegweiser">Wegweiser · alle Angebote</a></div></details>
+</nav>
   <header>
     <p class="eyebrow">Aus gelebtem Leben entstanden</p>
     <h1>Das Goldene Buch<br>Deines Lebens</h1>
@@ -66,7 +74,7 @@
     </section>
 
     <section class="notice">
-      <h2>Bevor du dein Buch verwendest</h2>
+      <h2>Bevor du dein Buch verwendest</h2><p class="itschana-sicherheitshinweis"><strong>Wichtig:</strong> Der Buch-Code ist eine Zugangssperre, aber keine vollständige Verschlüsselung. Bewahre regelmäßige JSON-Sicherungen auf einem sicheren Datenträger auf.</p>
       <button type="button" class="nova-book-listen" data-nova-section hidden>▶ Hinweise zur Nutzung anhören</button>
       <ul>
         <li>Deine Buchinhalte, Fotos, Sprachaufnahmen und Codes werden von der Buch-App grundsätzlich lokal in deinem Browser auf deinem Gerät verarbeitet.</li>
