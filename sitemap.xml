@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://itschana-start.vercel.app/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://itschana-start.vercel.app/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://itschana-start.vercel.app/tageszeitraum.html</loc></url>
-  <url><loc>https://itschana-start.vercel.app/wirkwelt.html</loc></url>
-  <url><loc>https://itschana-start.vercel.app/medienwelt.html</loc></url>
+  <url><loc>https://itschana-start.vercel.app/wirkwelt.html</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://itschana-start.vercel.app/assets/goldenes-buch/Itschana_Goldenes_Buch_Dokumentarische_Nutzung_1995-2026.png</image:loc></image:image></url>
+  <url><loc>https://itschana-start.vercel.app/medienwelt.html</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://itschana-start.vercel.app/assets/goldenes-buch/Itschana_Goldenes_Buch_Vorstellung_1995-2026.png</image:loc></image:image><image:image><image:loc>https://itschana-start.vercel.app/assets/goldenes-buch/Itschana_Goldenes_Buch_Dokumentarische_Nutzung_1995-2026.png</image:loc></image:image></url>
   <url><loc>https://itschana-start.vercel.app/musikwelt.html</loc></url>
   <url><loc>https://itschana-start.vercel.app/wissensraum.html</loc></url>
   <url><loc>https://itschana-start.vercel.app/familienwelt.html</loc></url>
-  <url><loc>https://itschana-start.vercel.app/goldenes-buch.html</loc></url>
+  <url><loc>https://itschana-start.vercel.app/goldenes-buch.html</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://itschana-start.vercel.app/assets/goldenes-buch/Itschana_Goldenes_Buch_Vorstellung_1995-2026.png</image:loc></image:image><image:image><image:loc>https://itschana-start.vercel.app/assets/goldenes-buch/Itschana_Goldenes_Buch_Dokumentarische_Nutzung_1995-2026.png</image:loc></image:image></url>
   <url><loc>https://itschana-start.vercel.app/podcast-heute.html</loc></url>
   <url><loc>https://itschana-start.vercel.app/reset.html</loc></url>
   <url><loc>https://itschana-start.vercel.app/webinar.html</loc></url>
@@ -19,4 +19,5 @@
   <url><loc>https://itschana-start.vercel.app/podcast-archiv.html</loc></url>
   <url><loc>https://itschana-start.vercel.app/welle-niwanes.html</loc></url>
   <url><loc>https://itschana-start.vercel.app/bericht-verkehr-2027.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://itschana-start.vercel.app/assets/goldenes-buch/Itschana_Nationalratswahl_1995_2026_Lebensbeleg_1995-12-17.pdf</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
