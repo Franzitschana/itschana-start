@@ -25,6 +25,19 @@
 </style>
 <script defer src="/itschana-webanalytics.js"></script>
 <link rel="stylesheet" href="itschana-navigation.css?v=20261225">
+<style>
+#dokumentarische-nutzung{scroll-margin-top:24px;border-top:5px solid var(--gold2)}
+#dokumentarische-nutzung .doku-datum{margin:0 0 .45rem;font:700 .8rem/1.5 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7b5d20}
+#dokumentarische-nutzung .doku-bilder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+#dokumentarische-nutzung figure{margin:0;min-width:0}
+#dokumentarische-nutzung figure a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f7efdd}
+#dokumentarische-nutzung img{display:block;width:100%;height:auto}
+#dokumentarische-nutzung figcaption{font-size:.92rem;color:var(--muted);margin:8px 0;line-height:1.45}
+#dokumentarische-nutzung .doku-pdf{padding:18px;border:1px solid var(--line);border-radius:15px;background:#f7efdd}
+#dokumentarische-nutzung .doku-pdf h3{margin:0;color:#694a1a}
+#dokumentarische-nutzung .doku-pdf .buttons{margin:12px 0 0;justify-content:flex-start}
+@media(max-width:600px){#dokumentarische-nutzung .doku-bilder{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <nav class="itschana-hauptmenue" aria-label="Hauptnavigation">
@@ -47,6 +60,40 @@
       <button type="button" class="nova-book-listen" id="nova-book-all" hidden>▶ Erklärungen mit Nova anhören</button>
       <p id="nova-book-status" role="status"></p>
     </div>
+    <section id="dokumentarische-nutzung" aria-labelledby="doku-titel">
+      <p class="doku-datum">Ein Lebensbeleg · 17.12.1995 – 31.12.2026</p>
+      <h2 id="doku-titel">Wenn Vergangenheit lebendig wird</h2>
+      <button type="button" class="nova-book-listen" data-nova-section hidden>▶ Dokumentarische Verwendung anhören</button>
+      <p>Erstmals zeigen wir die tatsächliche Buchansicht des Goldenen Buches Deines Lebens. Ein persönlicher Lebensbeleg vom 17. Dezember 1995, dem Tag der österreichischen Nationalratswahl, wurde zum Ausgangspunkt einer dokumentarischen Untersuchung.</p>
+      <p>31 Jahre später stellen wir damalige politische Versprechen der heutigen Lebenswirklichkeit gegenüber. Die Recherche mit 24 Quellen betrachtet Veränderungen aus der Sicht des einzelnen Menschen, ohne eine politische Partei zum Maßstab zu machen.</p>
+      <div class="doku-bilder">
+        <figure>
+          <a href="assets/goldenes-buch/Itschana_Goldenes_Buch_Vorstellung_1995-2026.png" target="_blank" rel="noopener"><img src="assets/goldenes-buch/Itschana_Goldenes_Buch_Vorstellung_1995-2026.png" width="1080" height="1350" loading="eager" decoding="async" alt="Vorstellung des Goldenen Buches mit der tatsächlichen Buchansicht und einem Kalenderblatt zur Nationalratswahl vom 17. Dezember 1995"></a>
+          <figcaption>Die echte Buchansicht: ein historischer Lebensbeleg und die zugehörige Itschana-Tagesenergie. Bild zum Vergrößern öffnen.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/goldenes-buch/Itschana_Goldenes_Buch_Dokumentarische_Nutzung_1995-2026.png" target="_blank" rel="noopener"><img src="assets/goldenes-buch/Itschana_Goldenes_Buch_Dokumentarische_Nutzung_1995-2026.png" width="1080" height="1350" loading="lazy" decoding="async" alt="Dokumentarische Nutzung des Goldenen Buches: vom Lebensbeleg 1995 zur Gegenüberstellung mit 2026"></a>
+          <figcaption>Die dokumentarische Verwendung: aus einem Lebensbeleg entsteht eine Recherche. Bild zum Vergrößern öffnen.</figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>Es war</strong>Was geschah damals?</div>
+        <div class="fact"><strong>Es ist</strong>Was ist daraus geworden?</div>
+        <div class="fact"><strong>Könnte sein</strong>Welche Erkenntnisse gewinnen wir für unser weiteres Leben?</div>
+      </div>
+      <div class="doku-pdf" style="margin-top:24px">
+        <h3>Nationalratswahl 1995 – Lebenswirklichkeit 2026</h3>
+        <p>Die vollständige dokumentarische Gegenüberstellung mit Quellen und Fragen zur persönlichen Reflexion. Erstellt am 31. Dezember 2026.</p>
+        <div class="buttons">
+          <a class="button" href="assets/goldenes-buch/Itschana_Nationalratswahl_1995_2026_Lebensbeleg_1995-12-17.pdf" target="_blank" rel="noopener">PDF lesen</a>
+          <a class="button secondary" href="assets/goldenes-buch/Itschana_Nationalratswahl_1995_2026_Lebensbeleg_1995-12-17.pdf" download>PDF herunterladen</a>
+        </div>
+        <p class="small">PDF · 8 Seiten · 24 Quellen · öffentliches Beispiel von Franz Leopold Hinterndorfer</p>
+      </div>
+      <p>So wird die eigene Lebensgeschichte zu einem persönlichen Erinnerungs-, Erkenntnis- und Forschungsraum. Private Buchinhalte bleiben davon getrennt: Jeder Mensch entscheidet selbst, welche Lebensbelege er öffentlich teilt.</p>
+      <p class="quote"><strong>Nicht die politische Partei ist unser Maßstab, sondern der Mensch.</strong></p>
+    </section>
+
     <section class="heart" id="beweggruende">
       <h2>Aus meinem Leben geschaffen</h2>
       <button type="button" class="nova-book-listen" data-nova-section hidden>▶ Warum das Buch entstanden ist anhören</button>
